@@ -12,6 +12,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.WebChromeClient;
@@ -119,6 +120,8 @@ public class MainActivity extends AppCompatActivity {
                 findViewById(R.id.ll_urlgo).setVisibility(View.GONE);
                 bottomAppBar.setVisibility(View.GONE);
                 findViewById(R.id.bottom_divider).setVisibility(View.GONE);
+
+                getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
                 getWindow().getDecorView().setSystemUiVisibility(
                         View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -247,6 +250,8 @@ public class MainActivity extends AppCompatActivity {
 
     private void hideCustomView() {
         if (customView == null) return;
+
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         fullscreenContainer.removeView(customView);
         fullscreenContainer.setVisibility(View.GONE);
